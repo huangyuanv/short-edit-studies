@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>One day apart · Short edits</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#19131b;color:#fff0d9;font:17px/1.45 system-ui,sans-serif}main{width:min(1120px,93%);margin:auto;padding:24px 12px;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,1fr);gap:clamp(26px,5vw,88px);align-items:center}
+video{display:block;width:auto;max-width:100%;height:auto;max-height:min(89svh,900px);aspect-ratio:9/16;background:#0F0B11;border-radius:11px;margin:auto;box-shadow:0 18px 82px #04000488}
+video.wide{aspect-ratio:16/9;width:100%}
+h1{font:normal clamp(40px,5vw,78px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:16px 0}p{margin:13px 0;color:#e4d7ce}a{color:inherit;text-decoration-color:#938471;text-underline-offset:4px}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #ffce7c;outline-offset:3px}
+small{font-size:13px;letter-spacing:.12em;color:#f3bc66}#spec{font-size:15px;color:#e7aa7e}details{font-size:15px;margin:24px 0}summary{cursor:pointer}nav{margin:28px 0 18px}nav a{display:flex;align-items:center;gap:14px;padding:12px 2px;border-top:1px solid #51454f;text-decoration:none}nav a:hover,nav a[aria-current]{color:#fac172}nav a[aria-current] b:before{content:'▸ ';color:#fa9d67}nav span{font-size:14px;font-variant-numeric:tabular-nums;margin-left:auto}nav img{width:42px;height:51px;object-fit:cover;border-radius:4px}footer{color:#bfaeaf;font-size:13px}
+@media(max-width:740px){main{display:flex;flex-direction:column;justify-content:center;padding:14px 6px 36px}section,.stage{width:100%}video{max-height:65svh}nav{margin-top:17px}h1{font-size:43px}}
+</style>
+</head>
+<body>
+<main>
+<div class="stage"><video id="v" controls playsinline preload="metadata" src="zodiac.mp4" poster="zodiac.webp" aria-label="One day apart. Motion graphics with sound effects, no speech."></video></div>
+<section>
+<small>SHORT EDITS &nbsp; / &nbsp; HUANGYUANV</small>
+<div aria-live="polite"><h1 id="title">One day apart</h1>
+<div id="spec">24 seconds · 9:16 · Sound effects</div>
+<p id="note">Two birth dates, one calendar flip. Original vector animation, English titles and a soundtrack of cards, paper and wooden hoofbeats.</p></div>
+<a id="raw" href="zodiac.mp4">Open the MP4</a>
+<details><summary>Read the visual description</summary><p id="transcript">Two cards show February 16 and 17, 2026. In the Chinese zodiac tradition that follows Lunar New Year, the first falls in the Year of the Snake and the second in the Year of the Horse. The calendar flips as the lunar year changes. If you were born in January or February, look up Lunar New Year for your birth year.</p><a id="reference" href="https://www.metmuseum.org/pt/exhibitions/celebrating-the-year-of-the-horse">Calendar reference · The Met</a></details>
+<nav aria-label="Choose a study">
+<a href="#zodiac" aria-current="true"><img src="zodiac.webp" alt=""><b>One day apart</b><span>0:24</span></a>
+<a href="#daypack"><img src="daypack.webp" alt=""><b>The missing daypack</b><span>0:15</span></a>
+<a href="#meeting"><img src="meeting.webp" alt=""><b>One open slot</b><span>0:18</span></a>
+</nav><footer>Original AI-created portfolio studies. Fictional data. No commissioned work or endorsement implied.</footer>
+</section></main>
+<script>
+const $=s=>document.getElementById(s);
+const v=$('v'),keys=['title','spec','note','transcript'];
+const work={
+ zodiac:keys.map(k=>$(k).textContent),
+ daypack:['The missing daypack','15 seconds · 9:16 · Silent','A product disappears while the row count goes up. A vertical edit with a running interface, pointer cues and a 3D pack rendered in Blender.','The catalog count rises from eleven to twelve. Comparing the two files shows that a daypack is missing from the second export. The interface draws attention to the individual missing item.'],
+ meeting:['One open slot','18 seconds · 16:9 · Silent','Three calendars, one interview. A Chinese-language interface study with animated schedules, character portraits and an invite confirmation.','The three participants have different windows of availability. A highlighted band reveals their shared half hour on Wednesday from 14:30 to 15:00. The scheduler sends an invitation.']
+};
+let last='zodiac';
+function show(){
+ const key=Object.hasOwn(work,location.hash.slice(1))?location.hash.slice(1):'zodiac';
+ if(key===last)return;
+ v.pause();v.poster=key+'.webp';v.src=key+'.mp4';v.classList.toggle('wide',key==='meeting');v.setAttribute('aria-label',work[key][0]+'. '+work[key][1]);v.load();
+ keys.forEach((k,i)=>$(k).textContent=work[key][i]);document.title=work[key][0]+' · Short edits';
+ $('raw').href=key+'.mp4';$('reference').hidden=key!=='zodiac';document.querySelector('details').open=false;
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});last=key;
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
